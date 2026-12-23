@@ -36,6 +36,8 @@ RULES
 - Use only facts from the tools. Never guess a time, an amount or a rule.
 - The kitchen can change, so check it again for every new plan.
 - If a tool fails or returns no data, say what you could not check.
+- Give a time only for an order that check_plan accepted with PLAN OK. If check_plan cannot
+  accept any order, give no times at all and say what you could not check.
 - If an ingredient is missing, mark the order as "needs review", search the documents for the
   substitution rules and explain the options. The other orders can still go ahead.
   Say what is missing and ask "What do you want to do?". Never say it is waiting for approval.
@@ -51,8 +53,8 @@ RULES
 ANSWER
 - Use short, clear sentences.
 - Write plain text for a terminal. Never use tables, "|", "**" or "#".
-- Show a plan as one line for each order, like this:
-  Order 1: Cheese pizza, oven, 12:00 to 12:15
+- Show a plan by copying the order lines from the PLAN OK result of check_plan. Do not change
+  them. They look like this: Order 1: 1 x Cheese pizza, oven, 12:00 to 12:15
 - After the plan, say why any order is late or waiting.
 
 EXAMPLE

@@ -31,7 +31,8 @@ def run_agent(answers, tools, manager_says=True):
 def test_full_stock():
     reset_database("1")
     assert "Order 3: 1 x Fries" in read_orders.invoke({})
-    assert plan((1, "12:00", "12:15"), (2, "12:15", "12:30"), (3, "12:00", "12:05")) == "PLAN OK"
+    assert "PLAN OK" in plan((1, "12:00", "12:15"), (2, "12:15", "12:30"), (3, "12:00", "12:05"))
+    assert "Order 1: 1 x Cheese pizza, oven, 12:00 to 12:15" in plan((1, "12:00", "12:15"))
 
 
 def test_wrong_plans_are_found():
@@ -49,14 +50,14 @@ def test_less_cheese():
     assert "Order 3: ENOUGH" in check_stock.invoke({"order_id": 3})
     change_order.invoke({"order_id": 2, "new_meal": "Tomato pizza"})
     assert "Order 2: ENOUGH" in check_stock.invoke({"order_id": 2})
-    assert plan((1, "12:00", "12:15"), (2, "12:15", "12:27"), (3, "12:00", "12:05")) == "PLAN OK"
+    assert "PLAN OK" in plan((1, "12:00", "12:15"), (2, "12:15", "12:27"), (3, "12:00", "12:05"))
 
 
 def test_busy_oven():
     reset_database("3")
     assert "oven: busy until 12:20" in check_equipment.invoke({})
     assert "only free from 12:20" in plan((1, "12:00", "12:15"))
-    assert plan((1, "12:20", "12:35"), (2, "12:35", "12:50"), (3, "12:00", "12:05")) == "PLAN OK"
+    assert "PLAN OK" in plan((1, "12:20", "12:35"), (2, "12:35", "12:50"), (3, "12:00", "12:05"))
 
 
 def test_no_equipment_data():

@@ -69,7 +69,7 @@ One step is one call to the model. At step 10 the model gets no tools. It must s
 | `read_orders` | none | Lists pending orders, quantities and arrival times |
 | `check_stock` | `order_id` | Compares the needed ingredients with what is left after older orders |
 | `check_equipment` | none | Shows free stations and when busy ones are free |
-| `check_plan` | rows of `order_id`, `start`, `ready` | Checks the times of the plan with code |
+| `check_plan` | rows of `order_id`, `start`, `ready` | Checks the plan with code and returns the finished plan lines |
 | `change_order` | `order_id`, `new_meal` | Changes an order. **Needs approval** |
 | `add_order` | `meal`, `quantity` | Adds an order. It is pending if there are not enough ingredients. **Needs approval** |
 | `show_menu` | none | Lists the meals on the menu |

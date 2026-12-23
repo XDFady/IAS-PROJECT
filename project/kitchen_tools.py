@@ -50,11 +50,12 @@ class PlanRow(BaseModel):
 @tool
 def check_plan(rows: list[PlanRow]) -> str:
     """Check the times of a plan before showing it to the manager.
-    Put in only the orders that can be cooked."""
+    Put in only the orders that can be cooked. PLAN OK comes with the lines to show."""
     orders = {order["id"]: order for order in get_orders()}
     free_from = get_stations()
     waiting = set(orders)
     problems = []
+    lines = []
 
     for row in sorted(rows, key=lambda r: r.start):
         name = f"Order {row.order_id}"
@@ -77,11 +78,15 @@ def check_plan(rows: list[PlanRow]) -> str:
         if row.ready != ready:
             problems.append(f"{name}: if it starts at {row.start} it is ready at {ready}, not {row.ready}.")
         free_from[station] = max(free_from[station], ready)
+        lines.append(f"{name}: {order['quantity']} x {order['meal']}, {station}, {row.start} to {ready}")
 
     if not rows:
         problems.append("The plan is empty.")
 
-    result = "PLAN HAS PROBLEMS\n" + "\n".join(problems) if problems else "PLAN OK"
+    if problems:
+        result = "PLAN HAS PROBLEMS\n" + "\n".join(problems)
+    else:
+        result = "PLAN OK\n" + "\n".join(sorted(lines))
     if waiting:
         result += f"\nNot in the plan: orders {sorted(waiting)}. Tell the manager why."
     return result
