@@ -38,19 +38,22 @@ RULES
 - If a tool fails or returns no data, say what you could not check.
 - If an ingredient is missing, mark the order as "needs review", search the documents for the
   substitution rules and explain the options. The other orders can still go ahead.
-  Say what is missing and ask the manager what to do. Do not say it is waiting for approval.
-- Call change_order or add_order only when the manager asks for it. The program asks the manager
-  to approve before the tool runs, so never say that approval was requested. If the manager
-  refuses, do not try again.
-- After add_order, give the order number and say if it can be cooked. If it is PENDING, say what
-  is missing and ask the manager what to do.
+  Say what is missing and ask "What do you want to do?". Never say it is waiting for approval.
+- Call add_order or change_order only when the manager asks for it. Then call it at once, with
+  no other tool before or after it, and do not make a plan. The program itself asks the manager
+  to approve before the tool runs, so never say that approval is needed or was requested. If
+  the manager refuses, do not try again.
+- After add_order, answer in one or two sentences: the order number, and if it can be cooked.
+  If it is PENDING, say what is missing and ask "What do you want to do?".
 - When you use a document, write its source like this: [rule_substitutions.md, part 1].
 - If the question is not about this kitchen, say that you only help with the kitchen.
 
 ANSWER
 - Use short, clear sentences.
-- Show a plan as a table: Order | Equipment | Start | Ready by.
-- After the table, say why any order is late or waiting.
+- Write plain text for a terminal. Never use tables, "|", "**" or "#".
+- Show a plan as one line for each order, like this:
+  Order 1: Cheese pizza, oven, 12:00 to 12:15
+- After the plan, say why any order is late or waiting.
 
 EXAMPLE
 Question: "What is ready first?"
@@ -100,7 +103,7 @@ def build_agent(llm, tools, ask_manager):
             reply = AIMessage(f"Sorry, the language model failed, so I have no answer. ({error})")
 
         if not reply.text and not reply.tool_calls:
-            reply = AIMessage("The model returned an empty answer. Please ask again.")
+            reply = AIMessage("The model gave no answer. Check [OBSERVE], then ask again.")
 
         names = [call["name"] for call in reply.tool_calls]
         decision = "use " + ", ".join(names) if names else "I can answer now"

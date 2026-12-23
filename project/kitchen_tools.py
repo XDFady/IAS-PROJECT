@@ -90,6 +90,7 @@ def check_plan(rows: list[PlanRow]) -> str:
 @tool
 def change_order(order_id: int, new_meal: str) -> str:
     """Change the meal of one order. It runs only after the manager typed yes."""
+    new_meal = new_meal.strip().capitalize()
     if new_meal not in get_menu():
         raise ValueError(f"'{new_meal}' is not on the menu. The menu is: {get_menu()}")
     if order_id not in [order["id"] for order in get_orders()]:
@@ -100,7 +101,9 @@ def change_order(order_id: int, new_meal: str) -> str:
 
 @tool
 def add_order(meal: str, quantity: int) -> str:
-    """Add a new order. It runs only after the manager typed yes. Returns the order number and its status."""
+    """Add a new order. It runs only after the manager typed yes.
+    Returns the order number and its status."""
+    meal = meal.strip().capitalize()
     if meal not in get_menu():
         raise ValueError(f"'{meal}' is not on the menu. The menu is: {get_menu()}")
     if quantity < 1:
